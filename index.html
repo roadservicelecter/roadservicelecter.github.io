@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Road Service d.o.o. | Izgradnja puteva i mostova</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Road Service d.o.o. iz Lazarevca – specijalizovana kompanija za izgradnju i rekonstrukciju autoputeva, ulica i mostova širom Srbije.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #f3f0ed;
+            color: #2b2624;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(15, 13, 11, 0.35), rgba(15, 13, 11, 0.5)), url("https://images.pexels.com/photos/1886792/pexels-photo-1886792.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(18px);
+            background: rgba(243, 240, 237, 0.88);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #c87a3c, #f0d1a8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #fffaf4;
+        }
+
+        .brand-text {
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 26px;
+            font-size: 14px;
+        }
+
+        nav a {
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #c87536, #f0d1a8);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            font-size: 13px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid #c87a3c;
+            background: #1f1916;
+            color: #fdfaf6;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            background: #c87a3c;
+            color: #fffaf4;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 32px 80px 32px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+            gap: 40px;
+            align-items: center;
+            color: #fdfaf6;
+        }
+
+        .hero-left {
+            padding-right: 12px;
+        }
+
+        .hero-kicker {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-kicker-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #f0d1a8;
+        }
+
+        .hero-title {
+            font-size: 54px;
+            line-height: 1.05;
+            letter-spacing: 0.02em;
+            margin-bottom: 14px;
+        }
+
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 17px;
+            max-width: 430px;
+            color: #f6e8dd;
+            margin-bottom: 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 12px 26px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            background: linear-gradient(135deg, #c87a3c, #f0d1a8);
+            color: #231915;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            filter: brightness(1.03);
+        }
+
+        .btn-secondary {
+            padding: 11px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(240, 209, 168, 0.5);
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            color: #fdf5ee;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(243, 240, 237, 0.12);
+            border-color: #f0d1a8;
+        }
+
+        .btn-secondary-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(240, 209, 168, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .hero-meta-block-label {
+            text-transform: uppercase;
+            letter-spacing: 0.17em;
+            font-size: 11px;
+            margin-bottom: 6px;
+            color: #f0d1a8;
+        }
+
+        .hero-meta-block-value {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .hero-right {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(243, 240, 237, 0.96);
+            border-radius: 32px;
+            padding: 22px 22px 26px 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-card-tags {
+            display: inline-flex;
+            gap: 8px;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .hero-card-tag {
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid #d1c2b5;
+            background: #6e6a66;
+        }
+
+        .hero-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-bottom: 4px;
+        }
+
+        .hero-card-sub {
+            font-size: 13px;
+            color: #6e6a66;
+            margin-bottom: 14px;
+        }
+
+        .hero-card-media {
+            border-radius: 26px;
+            overflow: hidden;
+            background: #15110f;
+            position: relative;
+        }
+
+        .hero-card-media img {
+            opacity: 0.92;
+        }
+
+        .hero-card-label {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(12, 10, 8, 0.8);
+            color: #fdfaf6;
+            font-size: 11px;
+        }
+
+        .hero-card-play {
+            position: absolute;
+            right: 18px;
+            bottom: 16px;
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #c87a3c, #f0d1a8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-card-play span {
+            margin-left: 2px;
+            font-size: 16px;
+        }
+
+        .hero-card-footer {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .hero-card-footer-left span {
+            display: block;
+        }
+
+        .hero-card-footer-left strong {
+            font-size: 16px;
+        }
+
+        .dot-row {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .dot-row span {
+            width: 4px;
+            height: 4px;
+            border-radius: 999px;
+            background: #b6a392;
+        }
+
+        .section-shell {
+            background: linear-gradient(to bottom, rgba(243, 240, 237, 0.97), #f6f2ef);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 32px 60px 32px;
+        }
+
+        .section {
+            padding: 68px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .section-title-wrap {
+            max-width: 520px;
+        }
+
+        .section-kicker {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #a58a74;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+            color: #221814;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: #6e5a4b;
+        }
+
+        .section-note {
+            font-size: 13px;
+            max-width: 340px;
+            color: #877366;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+            font-size: 15px;
+            color: #3b3029;
+        }
+
+        .about-highlight {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .about-pill {
+            border-radius: 16px;
+            padding: 12px 14px;
+            background: #fdf9f5;
+            font-size: 13px;
+        }
+
+        .about-pill strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .about-card {
+            border-radius: 26px;
+            padding: 22px 22px 20px 22px;
+            background: radial-gradient(circle at top left, #f0d1a8 0%, #f6f2ef 40%, #e5d4c3 100%);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-card-metric {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .about-card-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            margin-bottom: 16px;
+        }
+
+        .about-card-text {
+            font-size: 14px;
+            color: #4a3b31;
+            margin-bottom: 16px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 11px;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            background: rgba(249, 246, 240, 0.8);
+            border-radius: 999px;
+            border: 1px solid rgba(114, 95, 80, 0.25);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            border-radius: 24px;
+            padding: 22px 22px 24px 22px;
+            background: #fdfaf7;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.11);
+        }
+
+        .service-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #c87a3c, #f0d1a8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 14px;
+            color: #1b130e;
+        }
+
+        .service-title {
+            font-size: 17px;
+            margin-bottom: 8px;
+            color: #271a15;
+        }
+
+        .service-text {
+            font-size: 14px;
+            color: #675447;
+            margin-bottom: 12px;
+        }
+
+        .service-meta {
+            font-size: 12px;
+            color: #8b7263;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .benefit-card {
+            border-radius: 22px;
+            padding: 18px 18px 22px 18px;
+            background: #fbf7f3;
+            border: 1px solid rgba(169, 137, 107, 0.4);
+        }
+
+        .benefit-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #a9845c;
+            margin-bottom: 8px;
+        }
+
+        .benefit-title {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #2a1d16;
+        }
+
+        .benefit-text {
+            font-size: 14px;
+            color: #6a594b;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .process-step {
+            border-radius: 24px;
+            padding: 22px 20px 22px 20px;
+            background: #fdfaf7;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-step-number {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #b18a61;
+            margin-bottom: 6px;
+        }
+
+        .process-step-title {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .process-step-text {
+            font-size: 14px;
+            color: #6d5b4e;
+            margin-bottom: 12px;
+        }
+
+        .process-arrow {
+            position: absolute;
+            right: 16px;
+            bottom: 14px;
+            font-size: 18px;
+            color: #c87a3c;
+        }
+
+        .cta-panel {
+            border-radius: 26px;
+            padding: 26px 26px 24px 26px;
+            background: linear-gradient(135deg, #33251d, #7b5a3c);
+            color: #fdf7f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .cta-text-main {
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .cta-text-sub {
+            font-size: 14px;
+            max-width: 420px;
+            color: #f3dfcb;
+        }
+
+        .cta-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #f0d1a8;
+        }
+
+        .cta-note {
+            font-size: 11px;
+            max-width: 260px;
+            color: #f6e8d9;
+        }
+
+        .cta-btn {
+            padding: 11px 22px;
+            border-radius: 999px;
+            border: none;
+            background: #fdf7f0;
+            color: #231815;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+        }
+
+        .contact-section-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 36px;
+            align-items: center;
+        }
+
+        .contact-text p {
+            font-size: 15px;
+            color: #3b2f27;
+            margin-bottom: 12px;
+        }
+
+        .contact-phrase {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #7b6455;
+        }
+
+        .contact-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .contact-highlight-box {
+            border-radius: 18px;
+            padding: 13px 14px;
+            background: #fbf7f3;
+            font-size: 13px;
+        }
+
+        .contact-highlight-box strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .contact-mini {
+            border-radius: 22px;
+            padding: 18px 18px 20px 18px;
+            background: #fdf9f5;
+            border: 1px dashed rgba(150, 124, 99, 0.7);
+            font-size: 13px;
+        }
+
+        .contact-mini ul {
+            margin-left: 18px;
+        }
+
+        .contact-mini li {
+            margin-bottom: 4px;
+        }
+
+        .contacts-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .contact-item-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #a58a74;
+            margin-bottom: 6px;
+        }
+
+        .contact-item-main {
+            font-size: 15px;
+            color: #2c1f18;
+        }
+
+        .contact-item-extra {
+            font-size: 13px;
+            color: #7d6757;
+            margin-top: 2px;
+        }
+
+        footer {
+            padding: 26px 0 14px 0;
+            font-size: 12px;
+            color: #746156;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-dots {
+            display: flex;
+            justify-content: flex-end;
+            gap: 3px;
+            margin-bottom: 8px;
+        }
+
+        .footer-dots span {
+            width: 4px;
+            height: 4px;
+            border-radius: 999px;
+            background: #b49c87;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 12, 10, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 520px;
+            border-radius: 26px;
+            background: #f9f4f0;
+            padding: 24px 24px 22px 24px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+            transform: translateY(12px);
+            transition: transform 0.23s ease;
+        }
+
+        .modal-backdrop.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+        }
+
+        .modal-sub {
+            font-size: 13px;
+            color: #7a6353;
+            margin-bottom: 16px;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #4a3830;
+        }
+
+        .form-row span {
+            font-size: 11px;
+            color: #a27f65;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid #c6b0a0;
+            font-size: 14px;
+            background: #fdf9f5;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #c87a3c;
+            box-shadow: 0 0 0 1px rgba(200, 122, 60, 0.35);
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .form-note {
+            font-size: 11px;
+            color: #7f6758;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 11px;
+        }
+
+        .checkbox-row input {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-submit {
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #c87a3c, #f0d1a8);
+            color: #231815;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38);
+            filter: brightness(1.03);
+        }
+
+        .success-modal-body {
+            text-align: center;
+            padding: 10px 10px 4px 10px;
+        }
+
+        .success-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            margin: 0 auto 12px auto;
+            background: radial-gradient(circle at 30% 20%, #fdf9f4 0%, #c87a3c 40%, #7b4e2a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fdf5ec;
+            font-size: 26px;
+        }
+
+        .success-title {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .success-text {
+            font-size: 14px;
+            color: #6c5749;
+            margin-bottom: 16px;
+        }
+
+        .success-btn {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: none;
+            background: #231814;
+            color: #fdf7f1;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                padding-top: 110px;
+            }
+
+            .hero-left {
+                order: 1;
+            }
+
+            .hero-right {
+                order: 2;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .about-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .contact-section-inner {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .nav-inner {
+                padding-inline: 18px;
+            }
+
+            nav ul {
+                gap: 16px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-inner {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            nav ul {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding-inline: 18px;
+            }
+
+            main {
+                padding-inline: 18px;
+            }
+
+            .services-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .benefits-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .cta-panel {
+                padding: 22px 18px;
+            }
+
+            .contacts-list {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper" id="home">
+        <header>
+            <div class="nav-inner">
+                <div class="brand">
+                    <div class="brand-logo">
+                        R
+                    </div>
+                    <div class="brand-text">
+                        ROAD SERVICE D.O.O.
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="#about">
+                                O nama
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#services">
+                                Usluge
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#benefits">
+                                Zašto mi
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#process">
+                                Naš proces
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contact">
+                                Kontakt
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <button class="nav-cta" id="navContactBtn">
+                    Pošaljite upit
+                </button>
+            </div>
+        </header>
+        <section class="hero">
+            <div class="hero-left">
+                <div class="hero-kicker">
+                    <span class="hero-kicker-dot"></span>
+                    Gradimo sigurne pravce kroz Srbiju
+                </div>
+                <h1 class="hero-title">
+                    <span>SAVRŠEN PUT</span>
+                    <span>ZA VAŠ PROJEKAT</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Road Service d.o.o. projektuje, gradi i rekonstruiše autoputeve, gradske ulice i mostove, pretvarajući planove u trajnu infrastrukturu koja spaja region.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-primary" id="heroServicesBtn">
+                        Pogledajte usluge
+                    </button>
+                    <button class="btn-secondary" id="heroContactBtn">
+                        <span class="btn-secondary-icon">
+                            ▶
+                        </span>
+                        <span>
+                            Zatražite sastanak
+                        </span>
+                    </button>
+                </div>
+                <div class="hero-meta">
+                    <div class="hero-meta-block">
+                        <div class="hero-meta-block-label">
+                            Iskustvo u praksi
+                        </div>
+                        <div class="hero-meta-block-value">
+                            10+ godina na terenu
+                        </div>
+                    </div>
+                    <div class="hero-meta-block">
+                        <div class="hero-meta-block-label">
+                            Projekti
+                        </div>
+                        <div class="hero-meta-block-value">
+                            260+ km urađenih saobraćajnica
+                        </div>
+                    </div>
+                    <div class="hero-meta-block">
+                        <div class="hero-meta-block-label">
+                            Lokacija
+                        </div>
+                        <div class="hero-meta-block-value">
+                            Lazarevac i cela Srbija
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-card">
+                    <div class="hero-card-tags">
+                        <div class="hero-card-tag">
+                            Projektovanje
+                        </div>
+                        <div class="hero-card-tag">
+                            Izgradnja
+                        </div>
+                        <div class="hero-card-tag">
+                            Mostovi
+                        </div>
+                    </div>
+                    <h3 class="hero-card-title">
+                        Precizno vođena izgradnja i ergonomija saobraćaja
+                    </h3>
+                    <p class="hero-card-sub">
+                        Od prvog geodetskog snimanja do završnog sloja asfalta – vodimo ceo proces u jednom timu, pod jednim standardom kvaliteta.
+                    </p>
+                    <div class="hero-card-media">
+                        <img src="https://images.pexels.com/photos/1660995/pexels-photo-1660995.jpeg" alt="Moderna saobraćajnica na izlazu iz grada">
+                        <div class="hero-card-label">
+                            Simulacija saobraćajnog opterećenja
+                        </div>
+                        <button class="hero-card-play" type="button">
+                            <span>
+                                ▶
+                            </span>
+                        </button>
+                    </div>
+                    <div class="hero-card-footer">
+                        <div class="hero-card-footer-left">
+                            <span>
+                                Protok vozila u špicu
+                            </span>
+                            <strong>
+                                30 000+
+                            </strong>
+                        </div>
+                        <div class="hero-card-footer-right">
+                            <div class="dot-row">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div>
+                                Projektujemo trake, rampe i raskrsnice kako bi saobraćaj ostao protočan, a održavanje dugoročno isplativo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="section-shell">
+        <main>
+            <section class="section" id="about">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-kicker">
+                            Ko zaista stoji iza mašina
+                        </div>
+                        <h2 class="section-title">
+                            Tim koji pretvara planove puteva u realnost
+                        </h2>
+                        <p class="section-subtitle">
+                            Road Service d.o.o. iz Lazarevca je građevinska kompanija fokusirana na izgradnju, rekonstrukciju i održavanje autoputeva, ulica i mostova, sa jasnim ciljem da obezbedi sigurno i trajno kretanje ljudi i robe.
+                        </p>
+                    </div>
+                    <div class="section-note">
+                        Povezujemo opštine, gradove i industrijske zone pametno planiranom infrastrukturom, prateći savremene standarde bezbednosti saobraćaja i zahtevne rokove investitora.
+                    </div>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            Naša priča počinje na gradilištima širom Srbije, gde je svaki kilometar puta i svaki prilazni most dobijen kroz konkretan rad na terenu. Vremenom smo razvili interni sistem planiranja radova koji omogućava da mašine, radnici i dobavljači funkcionišu kao jedna celina, bez zastoja i improvizacija.
+                        </p>
+                        <p>
+                            Specijalizovani smo za zahtevne projekte visokog intenziteta saobraćaja – od državnih puteva i obilaznica oko gradova, do industrijskih pristupnih saobraćajnica u rudnicima, logističkim centrima i proizvodnim zonama. Razumemo koliko je važno da se saobraćaj što pre normalizuje, pa svaki projekat razlažemo u jasno merljive faze.
+                        </p>
+                        <p>
+                            Na terenu koristimo savremenu mehanizaciju za zemljane radove, stabilizaciju podloge i ugradnju asfalta, a geodetski tim prati celokupnu trasu digitalnim modelima terena. Zahvaljujući tome, investitori imaju jasan uvid u napredak radova i mogućnost da odluke donose na osnovu tačnih podataka, a ne pretpostavki.
+                        </p>
+                        <p>
+                            Posebnu pažnju posvećujemo bezbednosti radnika i učesnika u saobraćaju tokom radova. Privremena saobraćajna signalizacija i organizacija vođenja saobraćaja projektuju se istovremeno sa samom saobraćajnicom, kako bi se izbegle kritične tačke i nepredviđena usporenja.
+                        </p>
+                        <p>
+                            Kao lokalno ukorenjena firma sa sedištem na adresi Janka Stajčića 54, PAK 215110 Lazarevac, poznajemo specifičnosti terena u Kolubarskom okrugu i širom Srbije. To nam omogućava da precizno procenimo rizike klizišta, podzemnih voda i opterećenja konstrukcija, pre nego što radovi uopšte počnu.
+                        </p>
+                        <p>
+                            Verujemo u dugoročnu saradnju, pa svaki završen projekat posmatramo kao referencu koja treba da izdrži vreme, vremenske uslove i svakodnevno opterećenje saobraćaja. Zbog toga insistiramo na proverenom lancu dobavljača i stalnoj kontroli kvaliteta materijala na licu mesta.
+                        </p>
+                        <div class="about-highlight">
+                            <div class="about-pill">
+                                <strong>
+                                    Digitalni nadzor gradilišta
+                                </strong>
+                                Izveštaji sa terena, fotografije napretka i ključne metrike dostupni su investitoru u realnom vremenu.
+                            </div>
+                            <div class="about-pill">
+                                <strong>
+                                    Partner za ceo životni vek puta
+                                </strong>
+                                Od ideje i studije izvodljivosti do periodičnog održavanja i sanacije – ostajemo prisutni i nakon primopredaje radova.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-metric">
+                            100%
+                        </div>
+                        <div class="about-card-label">
+                            USMERENI NA KVALITET I ROKOVE
+                        </div>
+                        <div class="about-card-text">
+                            Sve projekte vodimo kroz jasne faze: priprema, izgradnja, završni radovi i kontrola. Svaki korak je dokumentovan, meren i proverljiv za investitora, od prvog izlaska građevinske mehanizacije na teren do poslednje postavljene saobraćajne table.
+                        </div>
+                        <div class="badge-row">
+                            <span class="badge">
+                                Standardi za javne nabavke
+                            </span>
+                            <span class="badge">
+                                Integrisano planiranje saobraćaja
+                            </span>
+                            <span class="badge">
+                                Lokalne i državne investicije
+                            </span>
+                            <span class="badge">
+                                Geodetska podrška tokom čitavog projekta
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="services">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-kicker">
+                            Šta tačno radimo na terenu
+                        </div>
+                        <h2 class="section-title">
+                            Usluge prilagođene svakoj saobraćajnici
+                        </h2>
+                        <p class="section-subtitle">
+                            Bilo da je u pitanju novi autoput, rekonstrukcija gradske ulice ili most preko reke, naše usluge pokrivaju ceo proces: od raščišćavanja trasa do horizontalne i vertikalne signalizacije.
+                        </p>
+                    </div>
+                    <div class="section-note">
+                        Svaki projekat prilagođavamo realnim uslovima na terenu – geologiji, opterećenju, postojećim instalacijama i potrebama lokalne zajednice.
+                    </div>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon">
+                            ⛰
+                        </div>
+                        <h3 class="service-title">
+                            Izgradnja autoputeva i brzih saobraćajnica
+                        </h3>
+                        <p class="service-text">
+                            Preuzimamo kompletnu realizaciju trasa visokog ranga – od zemljanih radova, nasipa i usjeka, preko izrade kolovozne konstrukcije, do odvodnjavanja i bankina. Naš tim koordinira mehanizaciju tako da se radovi odvijaju u kontinuitetu i bez zastoja.
+                        </p>
+                        <p class="service-text">
+                            Posebnu pažnju posvećujemo spojevima sa postojećom mrežom puteva, petljama i izlazima, kako bi prelazak sa stare na novu saobraćajnicu bio što sigurniji i pregledniji. Svaki detalj prilagođavamo budućem opterećenju.
+                        </p>
+                        <p class="service-meta">
+                            Idealno za državne investicije, obilaznice oko gradova i pravce koji moraju da izdrže velike tokove šlepera i teretnog saobraćaja.
+                        </p>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon">
+                            🚧
+                        </div>
+                        <h3 class="service-title">
+                            Rekonstrukcija gradskih ulica i lokalnih puteva
+                        </h3>
+                        <p class="service-text">
+                            Rekonstrukcije izvodimo fazno, sa jasno organizovanim privremenim režimom saobraćaja. To znači da stanovnici i poslovni objekti zadržavaju pristup, dok paralelno obnavljamo kolovoz, trotoare, parkirališta i prateću infrastrukturu.
+                        </p>
+                        <p class="service-text">
+                            U okviru radova po potrebi usklađujemo i novu komunalnu infrastrukturu – kišnu kanalizaciju, priključke i rigole – kako bi ulice bile spremne za intenzivnu upotrebu decenijama unapred.
+                        </p>
+                        <p class="service-meta">
+                            Pogodno za gradske i opštinske uprave koje žele da urede naselja, industrijske zone i pristupne saobraćajnice bez potpunog zatvaranja saobraćaja.
+                        </p>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon">
+                            🌉
+                        </div>
+                        <h3 class="service-title">
+                            Mostovi i inženjerski objekti na saobraćajnicama
+                        </h3>
+                        <p class="service-text">
+                            Izvodimo temeljenje, stubove, rasponske konstrukcije i dilatacije na mostovima, nadvožnjacima i propustima. Posebno vodimo računa o zaštiti od korozije, hidroizolaciji i drenaži kako bi konstrukcija zadržala nosivost tokom celog radnog veka.
+                        </p>
+                        <p class="service-text">
+                            Saradnja sa projektantima i nadzornim organom organizovana je kroz zajedničke koordinacione sastanke, gde se odluke donose na osnovu realnih podataka sa gradilišta i statičkih proračuna.
+                        </p>
+                        <p class="service-meta">
+                            Preporuka za složene deonice gde se put susreće sa rekama, železnicom ili postojećim saobraćajnicama koje nije moguće prekidati.
+                        </p>
+                    </article>
+                </div>
+            </section>
+            <section class="section" id="benefits">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-kicker">
+                            Razlozi koje investitori navode
+                        </div>
+                        <h2 class="section-title">
+                            Zašto se partneri vraćaju Road Service timu
+                        </h2>
+                        <p class="section-subtitle">
+                            U građevini je poverenje najvažnija valuta. Naši partneri cene jasnu komunikaciju, poštovanje rokova i činjenicu da preuzimamo odgovornost za svaki metar urađenog puta.
+                        </p>
+                    </div>
+                    <div class="section-note">
+                        Ne nudimo generičke ponude, već planove rada zasnovane na stvarnim kapacitetima, jasnim rokovima i definisanim fazama finansiranja.
+                    </div>
+                </div>
+                <div class="benefits-grid">
+                    <article class="benefit-card">
+                        <div class="benefit-label">
+                            POUZDAN PLAN RADOVA
+                        </div>
+                        <h3 class="benefit-title">
+                            Rokovi koji izdržavaju prvu kišu i prvi špic
+                        </h3>
+                        <p class="benefit-text">
+                            Svaki projekat započinjemo detaljnim planom radova, gde se precizno definišu faze, trajanje, potrebni resursi i kritični put. Ne oslanjamo se na optimistične procene, već na iskustvo sa realnih gradilišta i sigurnu rezervu u kapacitetima.
+                        </p>
+                    </article>
+                    <article class="benefit-card">
+                        <div class="benefit-label">
+                            TRANSPARENTNA KOMUNIKACIJA
+                        </div>
+                        <h3 class="benefit-title">
+                            Izveštaji sa gradilišta bez skrivanja problema
+                        </h3>
+                        <p class="benefit-text">
+                            Investitor dobija redovne izveštaje sa fotografijama, opisom urađenog posla i najavom narednih aktivnosti. Ukoliko se pojavi rizik ili neočekivana prepreka (podzemne vode, instalacije, klizište), otvaramo pitanje odmah i zajedno tražimo najefikasnije rešenje.
+                        </p>
+                    </article>
+                    <article class="benefit-card">
+                        <div class="benefit-label">
+                            ODRŽIVA INFRASTRUKTURA
+                        </div>
+                        <h3 class="benefit-title">
+                            Konstrukcije projektovane za decenije rada
+                        </h3>
+                        <p class="benefit-text">
+                            U izboru materijala ne tražimo najjeftiniju opciju, već onu koja daje najbolji odnos trajnosti i cene tokom životnog veka saobraćajnice. To znači manje vanrednih sanacija i planirano, a ne krizno održavanje puta.
+                        </p>
+                    </article>
+                </div>
+            </section>
+            <section class="section" id="process">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-kicker">
+                            Kako sarađujemo sa investitorima
+                        </div>
+                        <h2 class="section-title">
+                            Naš proces od ideje do otvorenog puta
+                        </h2>
+                        <p class="section-subtitle">
+                            Svaki projekat prolazi kroz tri jasne faze koje smanjuju rizik, čuvaju budžet i omogućavaju da se saobraćaj vrati u normalu u planiranom roku.
+                        </p>
+                    </div>
+                    <div class="section-note">
+                        Od prvog sastanka cilj nam je da imate jasnu sliku kako će izgledati naredni meseci – koji resursi se angažuju, koji su kritični datumi i gde se nalaze najveći građevinski izazovi.
+                    </div>
+                </div>
+                <div class="process-grid">
+                    <article class="process-step">
+                        <div class="process-step-number">
+                            FAZA 1: ANALIZA I PLANIRANJE
+                        </div>
+                        <h3 class="process-step-title">
+                            Razumevanje trase i potreba saobraćaja
+                        </h3>
+                        <p class="process-step-text">
+                            Zajedno sa investitorom prolazimo kroz projektnu dokumentaciju, obilazimo teren i proveravamo činjenično stanje – postojeće saobraćajnice, instalacije, planove razvoja okoline. Nakon toga izrađujemo operativni plan radova sa predlogom faznosti i okvirnim rokovima.
+                        </p>
+                        <div class="process-arrow">
+                            →
+                        </div>
+                    </article>
+                    <article class="process-step">
+                        <div class="process-step-number">
+                            FAZA 2: IZVOĐENJE I NADZOR
+                        </div>
+                        <h3 class="process-step-title">
+                            Kontrolisana izgradnja pod stalnim nadzorom
+                        </h3>
+                        <p class="process-step-text">
+                            Organizujemo gradilište tako da su zemljani radovi, izrada podloge, ugradnja asfalta i betonski radovi na mostovima usklađeni. Nadzor ima direktnu komunikaciju sa našim šefom gradilišta, a investitor dobija redovne izveštaje uz mogućnost obilaska u ključnim momentima.
+                        </p>
+                        <div class="process-arrow">
+                            →
+                        </div>
+                    </article>
+                    <article class="process-step">
+                        <div class="process-step-number">
+                            FAZA 3: ZAVRŠNI RADOVI I PREDJAJA
+                        </div>
+                        <h3 class="process-step-title">
+                            Signalizacija, testiranja i puštanje u saobraćaj
+                        </h3>
+                        <p class="process-step-text">
+                            Nakon izrade završnog sloja i bankina, postavljamo vertikalnu i horizontalnu signalizaciju, zaštitne ograde i odvodnjavanje. Sprovode se probna opterećenja, merenja i kontrolna ispitivanja, nakon čega pripremamo kompletnu dokumentaciju za tehnički prijem i predaju saobraćajnice.
+                        </p>
+                        <div class="process-arrow">
+                            ✓
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="section" id="contact">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-kicker">
+                            Kada ste spremni za narednu deonicu
+                        </div>
+                        <h2 class="section-title">
+                            Zakažite razgovor o vašem putnom ili mostovskom projektu
+                        </h2>
+                        <p class="section-subtitle">
+                            Bilo da planirate potpuno novu trasu ili rekonstrukciju postojećeg puta, najbolje je da razgovor počne dok su ideje još na papiru. Tako zajedno možemo da izbegnemo kasne izmene i nepotrebne troškove.
+                        </p>
+                    </div>
+                    <div class="section-note">
+                        U nastavku su predlozi poruka koje često dobijamo – možete ih iskoristiti kao inspiraciju i prilagoditi svom projektu u kontakt formi.
+                    </div>
+                </div>
+                <div class="contact-section-inner">
+                    <div class="contact-text">
+                        <p>
+                            Najbrži način da započnemo saradnju je da nam pošaljete osnovne informacije o planiranom projektu: lokaciju, tip saobraćajnice, okvirnu dužinu i željeni rok. Na osnovu toga pripremamo konkretna pitanja i predlog narednih koraka.
+                        </p>
+                        <p>
+                            U kontakt formi možete napisati poruke poput:
+                        </p>
+                        <p class="contact-phrase">
+                            „Potrebna nam je izgradnja pristupnog puta za industrijsku zonu u okolini našeg postrojenja, sa predlogom faznog izvođenja radova.“
+                        </p>
+                        <p class="contact-phrase">
+                            „Planiramo rekonstrukciju glavne ulice kroz naseljeno mesto, uz očuvanje pristupa objektima tokom radova, potrebna je procena rokova i dinamike.“
+                        </p>
+                        <p class="contact-phrase">
+                            „Želimo prelimenu procenu izvodljivosti mosta preko lokalne reke i povezanih pristupnih saobraćajnica.“
+                        </p>
+                        <div class="contact-highlights">
+                            <div class="contact-highlight-box">
+                                <strong>
+                                    Jasna svrha projekta
+                                </strong>
+                                Navedite zašto se put ili most gradi – nova investicija, rasterećenje saobraćaja, bezbednost ili povezivanje naselja.
+                            </div>
+                            <div class="contact-highlight-box">
+                                <strong>
+                                    Vreme kada vam je trasa potrebna
+                                </strong>
+                                Podelite okvirne rokove za početak i završetak radova kako bismo proverili raspoložive kapacitete.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-mini">
+                        <p>
+                            Pre nego što otvorite kontakt formu, razmislite o sledećim detaljima koje je korisno navesti:
+                        </p>
+                        <ul>
+                            <li>
+                                približna lokacija i dužina planirane trase ili mosta,
+                            </li>
+                            <li>
+                                da li je u pitanju potpuno nova deonica ili rekonstrukcija,
+                            </li>
+                            <li>
+                                očekivano opterećenje saobraćaja (lokalni, tranzitni, teretni),
+                            </li>
+                            <li>
+                                da li postoje posebni zahtevi vezani za prilaze, parking ili industrijske koloseke.
+                            </li>
+                        </ul>
+                        <p>
+                            Sve informacije koje pošaljete koristimo isključivo za analizu vašeg upita i pripremu predloga saradnje.
+                        </p>
+                    </div>
+                </div>
+                <div class="section" style="padding-top:32px;padding-bottom:0;">
+                    <div class="cta-panel">
+                        <div>
+                            <div class="cta-text-main">
+                                Spremni ste da otvorimo novo gradilište zajedno?
+                            </div>
+                            <div class="cta-text-sub">
+                                Pošaljite nam kratko opisanu ideju ili projekat i odgovorićemo sa predlogom termina za razgovor i okvirnom dinamikom rada.
+                            </div>
+                        </div>
+                        <div class="cta-actions">
+                            <button class="cta-btn" id="openFormBtn">
+                                Otvorite kontakt formu
+                            </button>
+                            <div>
+                                <div class="cta-label">
+                                    FOKUS NA DIALOGU
+                                </div>
+                                <div class="cta-note">
+                                    Jedna poruka dovoljna je da započnemo proces – nije potrebno da odmah imate kompletnu dokumentaciju.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="contacts">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-kicker">
+                            Gde nas možete pronaći
+                        </div>
+                        <h2 class="section-title">
+                            Kontakti i sedište Road Service d.o.o.
+                        </h2>
+                        <p class="section-subtitle">
+                            Naš tim je stacioniran u Lazarevcu, uz mogućnost brzog izlaska na lokacije širom Srbije. Za sva pitanja u vezi sa novim ili postojećim projektima možete nas kontaktirati putem elektronske pošte.
+                        </p>
+                    </div>
+                    <div class="section-note">
+                        Kada pošaljete upit, trudimo se da odgovor dobijete u roku od jednog radnog dana sa jasnim predlogom narednih koraka.
+                    </div>
+                </div>
+                <div class="contacts-list">
+                    <div>
+                        <div class="contact-item-title">
+                            Adresa sedišta
+                        </div>
+                        <div class="contact-item-main">
+                            Janka Stajčića 54, PAK 215110 Lazarevac, Srbija
+                        </div>
+                        <div class="contact-item-extra">
+                            Baza iz koje koordiniramo gradilišta i logistiku za projekte širom zemlje.
+                        </div>
+                    </div>
+                    <div>
+                        <div class="contact-item-title">
+                            Korporativna e-pošta
+                        </div>
+                        <div class="contact-item-main">
+                            <a href="mailto:info@roadservicedoo.pro">
+                                info@roadservicedoo.pro
+                            </a>
+                        </div>
+                        <div class="contact-item-extra">
+                            Za sve ponude, tehnička pitanja i inicijalne upite koristite ovu adresu.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>
+        <div class="footer-inner">
+            <div>
+                © 
+                <span id="year">
+                    2025
+                </span>
+                Road Service d.o.o. Sva prava zadržana.
+            </div>
+            <div class="footer-right">
+                <div class="footer-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div>
+                    Građevinska kompanija specijalizovana za izgradnju i rekonstrukciju autoputeva, ulica i mostova širom Srbije.
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="modal-backdrop" id="contactModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">
+                        Pošaljite nam poruku o svom projektu
+                    </div>
+                </div>
+                <button class="modal-close" type="button" id="closeContactModal">
+                    ×
+                </button>
+            </div>
+            <p class="modal-sub">
+                Popunite polja u nastavku kako bismo bolje razumeli šta planirate. Na osnovu vaših informacija pripremićemo predlog narednih koraka i okvirne rokove.
+            </p>
+            <form id="contactForm">
+                <div class="form-grid">
+                    <div class="form-row">
+                        <label for="fullName">
+                            Ime i prezime
+                        </label>
+                        <input class="form-control" type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="company">
+                            Naziv organizacije
+                        </label>
+                        <input class="form-control" type="text" id="company" name="company">
+                    </div>
+                    <div class="form-row">
+                        <label for="email">
+                            E-mail adresa
+                        </label>
+                        <input class="form-control" type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="projectType">
+                            Tip projekta
+                        </label>
+                        <select class="form-control" id="projectType" name="projectType">
+                            <option value="">
+                                Izaberite tip projekta
+                            </option>
+                            <option value="autoput">
+                                Novi autoput ili brza saobraćajnica
+                            </option>
+                            <option value="rekonstrukcija">
+                                Rekonstrukcija postojeće ulice ili puta
+                            </option>
+                            <option value="most">
+                                Most, nadvožnjak ili propust
+                            </option>
+                            <option value="ostalo">
+                                Druga vrsta infrastrukturnog projekta
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="message">
+                        Kratak opis lokacije i očekivanja
+                        <span>
+                            (npr. dužina deonice, rok, specifični izazovi)
+                        </span>
+                    </label>
+                    <textarea class="form-control" id="message" name="message" required></textarea>
+                </div>
+                <div class="form-footer">
+                    <div class="form-note">
+                        Podaci koje ostavite biće korišćeni isključivo za analizu vašeg upita i pripremu odgovora.
+                        <div class="checkbox-row">
+                            <input type="checkbox" id="consent" required>
+                            <label for="consent">
+                                Saglasan/saglasna sam da Road Service d.o.o. obradi ove podatke u svrhu kontaktiranja.
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-submit" type="submit">
+                        Pošalji poruku
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="successModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    Hvala na poverenju
+                </div>
+                <button class="modal-close" type="button" id="closeSuccessModal">
+                    ×
+                </button>
+            </div>
+            <div class="success-modal-body">
+                <div class="success-icon">
+                    ✓
+                </div>
+                <div class="success-title">
+                    Vaša poruka je uspešno poslata
+                </div>
+                <div class="success-text">
+                    Naš tim će analizirati detalje koje ste poslali i javiti vam se putem e-pošte sa predlogom narednih koraka u najkraćem mogućem roku.
+                </div>
+                <button class="success-btn" type="button" id="successOkBtn">
+                    Zatvori prozor
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        var yearSpan = document.getElementById("year");
+        if (yearSpan) {
+            var now = new Date();
+            yearSpan.textContent = now.getFullYear();
+        }
+        var contactModal = document.getElementById("contactModal");
+        var successModal = document.getElementById("successModal");
+        var openFormBtn = document.getElementById("openFormBtn");
+        var navContactBtn = document.getElementById("navContactBtn");
+        var heroContactBtn = document.getElementById("heroContactBtn");
+        var closeContactModal = document.getElementById("closeContactModal");
+        var closeSuccessModal = document.getElementById("closeSuccessModal");
+        var successOkBtn = document.getElementById("successOkBtn");
+        var contactForm = document.getElementById("contactForm");
+        var heroServicesBtn = document.getElementById("heroServicesBtn");
+        function openModal(modal) {
+            if (modal) {
+                modal.classList.add("open");
+            }
+        }
+        function closeModal(modal) {
+            if (modal) {
+                modal.classList.remove("open");
+            }
+        }
+        function handleOpenContact() {
+            openModal(contactModal);
+        }
+        if (openFormBtn) {
+            openFormBtn.addEventListener("click", handleOpenContact);
+        }
+        if (navContactBtn) {
+            navContactBtn.addEventListener("click", handleOpenContact);
+        }
+        if (heroContactBtn) {
+            heroContactBtn.addEventListener("click", handleOpenContact);
+        }
+        if (closeContactModal) {
+            closeContactModal.addEventListener("click", function () {
+                closeModal(contactModal);
+            });
+        }
+        if (closeSuccessModal) {
+            closeSuccessModal.addEventListener("click", function () {
+                closeModal(successModal);
+            });
+        }
+        if (successOkBtn) {
+            successOkBtn.addEventListener("click", function () {
+                closeModal(successModal);
+            });
+        }
+        if (contactModal) {
+            contactModal.addEventListener("click", function (event) {
+                if (event.target === contactModal) {
+                    closeModal(contactModal);
+                }
+            });
+        }
+        if (successModal) {
+            successModal.addEventListener("click", function (event) {
+                if (event.target === successModal) {
+                    closeModal(successModal);
+                }
+            });
+        }
+        if (contactForm) {
+            contactForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                closeModal(contactModal);
+                contactForm.reset();
+                var consentCheckbox = document.getElementById("consent");
+                if (consentCheckbox) {
+                    consentCheckbox.checked = false;
+                }
+                openModal(successModal);
+            });
+        }
+        if (heroServicesBtn) {
+            heroServicesBtn.addEventListener("click", function () {
+                var servicesSection = document.getElementById("services");
+                if (servicesSection) {
+                    servicesSection.scrollIntoView({
+                        behavior: "smooth"
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
